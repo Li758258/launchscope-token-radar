@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LaunchScope — Token Launch Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark">LS</div>
+    <div>
+      <h1>LaunchScope</h1>
+      <p class="sub">Token launch radar · pre-token protocols ranked by implied launch value</p>
+    </div>
+  </div>
+  <div class="meta" id="meta"></div>
+</header>
+
+<section class="stats" id="stats"></section>
+
+<section class="method">
+  <h2>How the value is priced</h2>
+  <p><strong>Implied value = TVL × comparable × growth × maturity × breadth.</strong>
+  The comparable is the median market-cap/TVL of live-token protocols in the same category,
+  shrunk toward the global median when peers are few, with each peer ratio winsorised at 3×
+  so one broken market cap cannot price a category, and the result clamped to 0.05–1.50.
+  Growth uses the 7-day TVL change (clamped −60% to +120%, weight 0.35), maturity rewards
+  time tracked with no token (up to 3 years), breadth adds 1.5% per extra chain (max 6).
+  Bear/bull scenarios widen when confidence is low. Live-token protocols are never ranked;
+  they only set the price. A missing token record is not a launch promise.</p>
+  <div class="cats" id="cats"></div>
+</section>
+
+<nav class="controls">
+  <input id="q" type="search" placeholder="Search protocol, category or chain…">
+  <select id="cat"><option value="">All categories</option></select>
+  <select id="chain"><option value="">All chains</option></select>
+  <select id="signal"><option value="">All signals</option></select>
+  <label class="toggle"><input type="checkbox" id="watchOnly"> Watchlist only</label>
+  <select id="sort">
+    <option value="rank">Sort: rank</option>
+    <option value="tvl">Sort: TVL</option>
+    <option value="growth">Sort: 7d growth</option>
+    <option value="confidence">Sort: confidence</option>
+    <option value="age">Sort: age</option>
+  </select>
+  <button id="viewBtn" type="button">Live-token comparables</button>
+</nav>
+
+<p class="count" id="count"></p>
+
+<main id="boardWrap">
+  <table class="board">
+    <thead><tr>
+      <th>#</th><th>Protocol</th><th>Category</th><th>Chains</th><th class="num">TVL</th>
+      <th class="num">7d</th><th class="num">Implied value</th><th>Bear – Bull</th>
+      <th class="num">Conf.</th><th>Signals</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+
+<main id="liveWrap" hidden>
+  <h2 class="liveTitle">Live-token protocols — the market's own values, kept off the board</h2>
+  <table class="board">
+    <thead><tr><th>Protocol</th><th>Category</th><th class="num">TVL</th><th class="num">Market cap</th><th class="num">Mcap / TVL</th></tr></thead>
+    <tbody id="liveRows"></tbody>
+  </table>
+</main>
+
+<aside id="detail" hidden></aside>
+
+<footer>
+  <p id="source"></p>
+  <p>Estimates only, derived from the sealed snapshot. Farming steps are a research checklist, not financial advice; positions can lose value and no airdrop is promised.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
